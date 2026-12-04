@@ -1,8 +1,27 @@
 import json
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
+
+
+BOKI = "https://github.boki.moe/"
+GITHUB_FILE = re.compile(
+    r"(?<![\w/])https?://(?:raw\.githubusercontent\.com/|objects\.githubusercontent\.com/|"
+    r"release-assets\.githubusercontent\.com/|github\.com/[^/\s]+/[^/\s]+/"
+    r"(?:releases/download/|raw/|blob/|archive/))",
+    re.IGNORECASE,
+)
+
+
+def write_sources(source):
+    original = json.dumps(source, ensure_ascii=False, indent=2) + "\n"
+    Path("app.json").write_text(original, encoding="utf-8")
+    mirror = dict(source, name=source["name"] + "（加速）", identifier=source["identifier"] + ".boki",
+                  sourceURL=source["sourceURL"].rsplit("/", 1)[0] + "/app-boki.json")
+    content = json.dumps(mirror, ensure_ascii=False, indent=2) + "\n"
+    Path("app-boki.json").write_text(GITHUB_FILE.sub(lambda m: BOKI + m[0], content), encoding="utf-8")
 
 
 def build_source(repo, branch, name, releases):
@@ -53,4 +72,4 @@ if __name__ == "__main__":
             entry = old
         source["apps"].append(entry)
     source["apps"].sort(key=lambda app: app["name"].casefold())
-    Path("app.json").write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_sources(source)

@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | python scripts/build_source.py
-          git add -- app.json
+          git add -- app.json app-boki.json
           if test -d icons; then git add -- icons/; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'

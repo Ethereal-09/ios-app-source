@@ -2,6 +2,8 @@
 
 在全能签或轻松签中添加[长期订阅地址](https://raw.githubusercontent.com/Ethereal-09/ios-app-source/main/app.json)。
 
+也可以添加 [Boki 加速订阅](https://github.boki.moe/https://raw.githubusercontent.com/Ethereal-09/ios-app-source/main/app-boki.json)。加速版的订阅、IPA 和图标使用 Boki 代理。两份订阅同步更新。
+
 ## 自动更新
 
 软件源计划在每小时第 17 分钟检查各上游仓库的最新正式 Release。也可以在 Actions 的 Update public app source 中点击 Run workflow 手动检查。GitHub 可能延迟启动定时任务。
