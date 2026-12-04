@@ -12,7 +12,8 @@
       "size": 5957129,
       "downloadURL": "https://github.com/Ethereal-09/ios-app-source/releases/download/ipa/com.paycalendar.local/1.1.0/43/app.ipa",
       "type": 1,
-      "versionDescription": "新增日历显示设置与年度节假日数据。IPA 为未签名版本，安装前需要自行签名。"
+      "versionDescription": "新增日历显示设置与年度节假日数据。IPA 为未签名版本，安装前需要自行签名。",
+      "iconURL": "https://raw.githubusercontent.com/Ethereal-09/ios-app-source/main/icons/com.paycalendar.local.png"
     }
   ]
 }
