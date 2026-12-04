@@ -10,6 +10,8 @@
 
 ## 接入应用
 
+公开上游在 `scripts/public-apps.json` 配置。订阅直接引用上游正式 Release 的 IPA；图标按发布标签同步到本仓库。以下步骤用于私有上游。
+
 1. 在本仓库的 Actions Secrets 中设置 UPSTREAM_READ_TOKEN。该细粒度令牌只需对指定的上游仓库拥有 Contents 只读权限。
 2. 在本仓库的 Actions Variables 中维护 UPSTREAM_APPS。它是 JSON 数组，每个应用一项，其中 repo 为上游 owner/repo，bundle 为 Bundle ID，asset 为正式 Release 的 IPA 文件名匹配规则，可选的 icon 为该标签下 PNG 图标的仓库内路径。
 3. 给上游正式 Release 附上可公开分发的 IPA 并填写公开更新说明。每个应用的匹配规则应只选中一个 IPA。发布不同内容的安装包时使用新的版本号或构建号。

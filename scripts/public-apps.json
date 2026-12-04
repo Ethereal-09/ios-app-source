@@ -1,0 +1,14 @@
+[
+  {
+    "repo": "81199000/GuoDuo",
+    "bundle": "me.rrmm.hongguo",
+    "asset": "GuoDuo-*-unsigned.ipa",
+    "icon": "HongGuo/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+  },
+  {
+    "repo": "singleton-altman/MoviePilotLite",
+    "bundle": "com.altman.moviepilot",
+    "asset": "ios-*.ipa",
+    "icon": "ios/Runner/Assets.xcassets/AppIcon.appiconset/mpicon.png"
+  }
+]

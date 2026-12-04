@@ -1,6 +1,7 @@
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -36,4 +37,20 @@ if __name__ == "__main__":
     releases = [release for page in json.load(sys.stdin) for release in page]
     source = build_source(os.environ["GITHUB_REPOSITORY"], os.environ["SOURCE_BRANCH"],
                           os.environ.get("SOURCE_NAME") or "我的 iOS 软件源", releases)
+    from scan_sources import scan
+
+    index = Path("app.json")
+    previous = {a["bundleIdentifier"]: a for a in json.loads(index.read_text(encoding="utf-8"))["apps"]} if index.exists() else {}
+    for config in json.loads(Path(__file__).with_name("public-apps.json").read_text(encoding="utf-8")):
+        old = previous.get(config["bundle"])
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                entry = scan(config, [], Path(tmp), previous_entry=old, direct=True)
+        except Exception as error:
+            if old is None:
+                raise
+            print(f"::warning::{config['repo']} 扫描失败，沿用上一版：{error}", file=sys.stderr)
+            entry = old
+        source["apps"].append(entry)
+    source["apps"].sort(key=lambda app: app["name"].casefold())
     Path("app.json").write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

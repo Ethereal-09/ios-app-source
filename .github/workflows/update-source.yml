@@ -9,6 +9,8 @@ on:
     paths:
       - .github/workflows/update-source.yml
       - scripts/build_source.py
+      - scripts/public-apps.json
+      - scripts/scan_sources.py
       - 'icons/**'
 permissions:
   contents: write

@@ -22,9 +22,9 @@ def gh(token, *args):
     return result.stdout
 
 
-def scan(config, public_releases, folder):
-    read = os.environ["UPSTREAM_READ_TOKEN"]
+def scan(config, public_releases, folder, previous_entry=None, direct=False):
     write = os.environ["GH_TOKEN"]
+    read = write if direct else os.environ["UPSTREAM_READ_TOKEN"]
     dest = os.environ["GITHUB_REPOSITORY"]
     repo, bundle = config["repo"], config["bundle"]
     if not re.fullmatch(r"[A-Za-z0-9.-]+", bundle):
@@ -42,7 +42,9 @@ def scan(config, public_releases, folder):
     matched = next((r for r in public_releases if r["tag_name"].startswith(prefix)
                     and not r["draft"] and not r["prerelease"]
                     and any(a["name"] == "app.ipa" and a.get("digest") == digest for a in r["assets"])), None)
-    if matched:
+    if direct and previous_entry and previous_entry.get("sha256") == digest.removeprefix("sha256:"):
+        meta = {key: previous_entry[key] for key in ("name", "bundleIdentifier", "version", "buildVersion")}
+    elif matched:
         meta = json.loads(matched["body"])
         tag = matched["tag_name"]
     else:
@@ -72,21 +74,29 @@ def scan(config, public_releases, folder):
     if config.get("icon"):
         icon = json.loads(gh(read, "api", "--method", "GET", "-f", "ref=" + release["tag_name"],
                              f"repos/{repo}/contents/{quote(config['icon'])}"))
+        if icon.get("encoding") != "base64":
+            icon = json.loads(gh(read, "api", f"repos/{repo}/git/blobs/{icon['sha']}"))
         picture = base64.b64decode(icon["content"])
         if not picture.startswith(b"\x89PNG\r\n\x1a\n"):
             raise ValueError("图标不是 PNG")
     notes_file = folder / "metadata.json"
     notes_file.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
-    if not matched:
+    if not direct and not matched:
         gh(write, "release", "create", tag, str(ipa), "--repo", dest, "--title",
            f"{meta['name']} {version} ({build})", "--notes-file", str(notes_file))
-    elif meta != json.loads(matched["body"]):
+    elif not direct and meta != json.loads(matched["body"]):
         gh(write, "release", "edit", tag, "--repo", dest, "--notes-file", str(notes_file))
     if picture:
         icon_path = Path("icons") / (bundle + ".png")
         icon_path.parent.mkdir(exist_ok=True)
         if not icon_path.exists() or icon_path.read_bytes() != picture:
             icon_path.write_bytes(picture)
+    if direct:
+        meta.update(versionDate=release["published_at"], size=asset["size"], type=1,
+                    downloadURL=asset["browser_download_url"], sha256=digest.removeprefix("sha256:"))
+        if picture:
+            meta["iconURL"] = f"https://raw.githubusercontent.com/{dest}/{os.environ['SOURCE_BRANCH']}/icons/{bundle}.png"
+        return meta
     print(f"{bundle} {meta['version']} ({meta['buildVersion']})：" +
           ("已收录，跳过 IPA 下载" if matched else "已发布新 IPA"))
 
