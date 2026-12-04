@@ -2,5 +2,16 @@
   "name": "我的 iOS 软件源",
   "identifier": "github.Ethereal-09.ios-app-source",
   "sourceURL": "https://raw.githubusercontent.com/Ethereal-09/ios-app-source/main/app.json",
-  "apps": []
+  "apps": [
+    {
+      "name": "薪日历",
+      "bundleIdentifier": "com.paycalendar.local",
+      "version": "1.1.0",
+      "buildVersion": "43",
+      "versionDate": "2026-12-04T10:13:00Z",
+      "size": 5957129,
+      "downloadURL": "https://github.com/Ethereal-09/ios-app-source/releases/download/ipa/com.paycalendar.local/1.1.0/43/app.ipa",
+      "type": 1
+    }
+  ]
 }
