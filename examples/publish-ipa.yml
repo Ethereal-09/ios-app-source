@@ -1,0 +1,65 @@
+name: Publish IPA to public source
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 已发布的私有 Release 标签
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    env:
+      PRIVATE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      PUBLIC_REPO: ${{ vars.PUBLIC_SOURCE_REPO }}
+      IPA_NAME: ${{ vars.PUBLIC_IPA_NAME }}
+    steps:
+      - name: Select the distributable IPA from the private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -n "$PUBLIC_REPO"
+          gh release view --repo "$GITHUB_REPOSITORY" --json assets,isDraft,isPrerelease -- "$PRIVATE_TAG" > release.json
+          asset_id=$(jq -er --arg wanted "$IPA_NAME" '
+            select(.isDraft == false and .isPrerelease == false)
+            | [.assets[] | select(.name | endswith(".ipa")) | select($wanted == "" or .name == $wanted)]
+            | if length == 1 then .[0].apiUrl | split("/") | last else error("Select exactly one IPA using PUBLIC_IPA_NAME") end
+          ' release.json)
+          [[ "$asset_id" =~ ^[0-9]+$ ]]
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > app.ipa
+      - name: Read public app metadata
+        env:
+          APP_ICON: ${{ vars.PUBLIC_ICON_URL }}
+        run: |
+          python - <<'PY'
+          import json, os, plistlib, re, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("app.ipa") as archive:
+              info, = [p for p in archive.namelist() if re.fullmatch(r"Payload/[^/]+[.]app/Info[.]plist", p)]
+              meta = plistlib.loads(archive.read(info))
+          bundle = meta["CFBundleIdentifier"]
+          version = meta["CFBundleShortVersionString"]
+          build = meta["CFBundleVersion"]
+          for value in (bundle, version, build):
+              if not re.fullmatch(r"[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*", value):
+                  raise ValueError("Invalid IPA identifier or version")
+          entry = dict(name=meta.get("CFBundleDisplayName") or meta.get("CFBundleName") or bundle,
+                       bundleIdentifier=bundle, version=version, buildVersion=build)
+          if os.environ["APP_ICON"]:
+              entry["iconURL"] = os.environ["APP_ICON"]
+          Path("metadata.json").write_text(json.dumps(entry, ensure_ascii=False), encoding="utf-8")
+          Path("public-tag").write_text(f"ipa/{bundle}/{version}/{build}")
+          PY
+      - name: Publish only app.ipa and public metadata
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_SOURCE_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag=$(cat public-tag)
+          gh release create "$tag" app.ipa --repo "$PUBLIC_REPO" --title "$tag" --notes-file metadata.json

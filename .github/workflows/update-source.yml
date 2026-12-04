@@ -1,0 +1,37 @@
+name: Update public app source
+on:
+  release:
+    types: [published, edited, unpublished, deleted]
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/update-source.yml
+      - scripts/build_source.py
+permissions:
+  contents: write
+concurrency:
+  group: public-app-index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    env:
+      SOURCE_BRANCH: ${{ github.event.repository.default_branch }}
+      SOURCE_NAME: ${{ vars.SOURCE_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_BRANCH }}
+      - name: Generate app.json from public releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | python scripts/build_source.py
+          git add -- app.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update app source'
+            git push origin "HEAD:refs/heads/$SOURCE_BRANCH"
+          fi

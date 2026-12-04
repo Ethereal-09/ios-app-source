@@ -1,0 +1,35 @@
+import json
+import os
+import sys
+from pathlib import Path
+
+
+def build_source(repo, branch, name, releases):
+    apps = {}
+    for release in sorted(releases, key=lambda item: item.get("published_at") or "", reverse=True):
+        tag = release["tag_name"]
+        if release["draft"] or release["prerelease"] or not tag.startswith("ipa/"):
+            continue
+        meta = json.loads(release["body"])
+        bundle = meta["bundleIdentifier"]
+        if tag != f"ipa/{bundle}/{meta['version']}/{meta['buildVersion']}":
+            raise ValueError(f"Release metadata mismatch for {tag}")
+        if bundle in apps:
+            continue
+        asset, = [asset for asset in release["assets"] if asset["name"] == "app.ipa"]
+        entry = {key: meta[key] for key in ("name", "bundleIdentifier", "version", "buildVersion")}
+        entry.update(versionDate=release["published_at"], size=asset["size"],
+                     downloadURL=asset["browser_download_url"], type=1)
+        if meta.get("iconURL"):
+            entry["iconURL"] = meta["iconURL"]
+        apps[bundle] = entry
+    return dict(name=name, identifier="github." + repo.replace("/", "."),
+                sourceURL=f"https://raw.githubusercontent.com/{repo}/{branch}/app.json",
+                apps=sorted(apps.values(), key=lambda app: app["name"].casefold()))
+
+
+if __name__ == "__main__":
+    releases = [release for page in json.load(sys.stdin) for release in page]
+    source = build_source(os.environ["GITHUB_REPOSITORY"], os.environ["SOURCE_BRANCH"],
+                          os.environ.get("SOURCE_NAME") or "我的 iOS 软件源", releases)
+    Path("app.json").write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
