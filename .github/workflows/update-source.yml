@@ -3,6 +3,8 @@ on:
   release:
     types: [published, edited, unpublished, deleted]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
   push:
     paths:
       - .github/workflows/update-source.yml
@@ -21,15 +23,25 @@ jobs:
       SOURCE_NAME: ${{ vars.SOURCE_NAME }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
         with:
           ref: ${{ env.SOURCE_BRANCH }}
+      - name: 扫描私有仓库的正式版本
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          UPSTREAM_READ_TOKEN: ${{ secrets.UPSTREAM_READ_TOKEN }}
+          UPSTREAM_APPS: ${{ vars.UPSTREAM_APPS }}
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/scan_sources.py
       - name: Generate app.json from public releases
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | python scripts/build_source.py
           git add -- app.json
+          if test -d icons; then git add -- icons/; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
