@@ -23,6 +23,9 @@ def build_source(repo, branch, name, releases):
         for field in ("iconURL", "versionDescription"):
             if meta.get(field):
                 entry[field] = meta[field]
+        icon_name = f"{bundle}.png"
+        if Path(icon_name).name == icon_name and (Path("icons") / icon_name).is_file():
+            entry["iconURL"] = f"https://raw.githubusercontent.com/{repo}/{branch}/icons/{icon_name}"
         apps[bundle] = entry
     return dict(name=name, identifier="github." + repo.replace("/", "."),
                 sourceURL=f"https://raw.githubusercontent.com/{repo}/{branch}/app.json",
