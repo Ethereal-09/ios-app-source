@@ -20,8 +20,9 @@ def build_source(repo, branch, name, releases):
         entry = {key: meta[key] for key in ("name", "bundleIdentifier", "version", "buildVersion")}
         entry.update(versionDate=release["published_at"], size=asset["size"],
                      downloadURL=asset["browser_download_url"], type=1)
-        if meta.get("iconURL"):
-            entry["iconURL"] = meta["iconURL"]
+        for field in ("iconURL", "versionDescription"):
+            if meta.get(field):
+                entry[field] = meta[field]
         apps[bundle] = entry
     return dict(name=name, identifier="github." + repo.replace("/", "."),
                 sourceURL=f"https://raw.githubusercontent.com/{repo}/{branch}/app.json",
