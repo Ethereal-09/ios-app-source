@@ -32,13 +32,13 @@
     {
       "name": "薪日历",
       "bundleIdentifier": "com.paycalendar.local",
-      "version": "1.1.0",
-      "buildVersion": "43",
-      "versionDate": "2026-12-04T10:13:00Z",
-      "size": 5957129,
-      "downloadURL": "https://github.com/Ethereal-09/ios-app-source/releases/download/ipa/com.paycalendar.local/1.1.0/43/app.ipa",
+      "version": "1.1.2",
+      "buildVersion": "44",
+      "versionDate": "2026-12-05T01:39:05Z",
+      "size": 5960666,
+      "downloadURL": "https://github.com/Ethereal-09/ios-app-source/releases/download/ipa/com.paycalendar.local/1.1.2/44/app.ipa",
       "type": 1,
-      "versionDescription": "新增日历显示设置与年度节假日数据。IPA 为未签名版本，安装前需要自行签名。",
+      "versionDescription": "优化首页记录状态、收入明细与设置页面布局。IPA 为未签名版本，安装前需要自行签名。",
       "iconURL": "https://raw.githubusercontent.com/Ethereal-09/ios-app-source/main/icons/com.paycalendar.local.png"
     }
   ]
