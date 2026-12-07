@@ -32,13 +32,13 @@
     {
       "name": "薪日历",
       "bundleIdentifier": "com.paycalendar.local",
-      "version": "1.1.6",
-      "buildVersion": "47",
-      "versionDate": "2026-12-05T20:45:46Z",
-      "size": 7534907,
-      "downloadURL": "https://github.boki.moe/https://github.com/Ethereal-09/ios-app-source/releases/download/ipa/com.paycalendar.local/1.1.6/47/app.ipa",
+      "version": "1.2.2",
+      "buildVersion": "50",
+      "versionDate": "2026-12-07T13:15:51Z",
+      "size": 7694868,
+      "downloadURL": "https://github.boki.moe/https://github.com/Ethereal-09/ios-app-source/releases/download/ipa/com.paycalendar.local/1.2.2/50/app.ipa",
       "type": 1,
-      "versionDescription": "优化首页折叠和收入栏，统一设置页边框，完善关于页和中英文第三方声明。App 内反馈界面已加入，接收服务未配置，暂不可提交。IPA 安装前需要签名。",
+      "versionDescription": "## 界面与稳定性\r\n\r\n- 调整统计页渲染结构，修复部分设备点击「统计」时的闪退。\r\n- 统一出勤、假期、补扣款、提醒和导出等表单的主题卡片。补齐全部记录、选日期和日历弹窗的主题样式。\r\n\r\n## 安装\r\n\r\n构建号 50，支持 iOS 26.0 及以上。附件为未签名设备 IPA，安装前需要签名。\r\n本次执行设备归档与 IPA 校验，未进行双主题模拟器回归或真机复测。",
       "iconURL": "https://github.boki.moe/https://raw.githubusercontent.com/Ethereal-09/ios-app-source/main/icons/com.paycalendar.local.png"
     }
   ]
