@@ -19,14 +19,14 @@
     {
       "name": "果多",
       "bundleIdentifier": "me.rrmm.hongguo",
-      "version": "1.1.8",
-      "buildVersion": "51",
-      "versionDescription": "# 果多 1.1.8 · 正式更名果多 · 图标跟随深色模式 · 手势提示只提醒一次\n\n## 更名\n- GuoDuo 现在叫「果多」：桌面名称、设置、关于页和各类提示里的名字都已更新，电视版同步叫「果多 TV」。\n- 包名和更新地址不变，直接覆盖安装即可，登录状态、观看记录和设置都保留。\n\n## 图标\n- 桌面图标新增深色版本：手机切到深色外观时自动换成深色底、橙绿渐变的图标，浅色外观时保持原来的样子。\n\n## 播放\n- 双指手势提示改为只要你用双指触发过一次（左滑进详情、右滑返回、双指双击铺满），以后就不再提醒；没用过的话仍会在每次启动后第一次看视频时提醒。这个记录保存在你的手机上，更新版本不会清掉。\n- 整集弹幕拿到 0 条时，会换一批设备身份自动重试一次。\n\n## 详情与类别\n- 详情页选季改为页内原地切换，不再一层层压栈，返回更直接。\n- 切换真人剧 / 漫剧 / AI 剧时，保留你已选的题材。",
-      "versionDate": "2026-12-05T20:24:48Z",
-      "size": 10461903,
+      "version": "1.2.0",
+      "buildVersion": "52",
+      "versionDescription": "# 果多 1.2.0 · 弹幕行数与位置 · 关于页关注我们 · 音多上线\n\n## 新 App：音多 YinDuo · 音乐本无门户\n我们做了一个多平台音乐聚合播放器「音多」，歌词逐字落进鱼池，半折叠时上半屏封面歌词、下半屏鱼池。目前支持汽水 · 网易云 · QQ · 酷狗 · 波点，还会继续增加。已在 GitHub 开源：[81199000/YinDuo](https://github.com/81199000/YinDuo)。\n- [▶ 看演示视频：【無為的作品】音多 YinDuo 音乐本无门户](https://v.douyin.com/f5C47rVQCFo/)\n\n## 播放\n- 弹幕设置新增显示行数限制和显示位置（顶部 / 中部 / 底部）。\n- 触控板锁定后界面方向固定，不再随握持姿态旋转。\n- 播放核心升级到绿果 1.2.0。\n\n## 账号\n- 短信二次验证不再重复发请求，验证失效后会停下并提示。\n\n## 关于\n- 新增「关注我们」抖音卡和「我们的其他 App」：音多、抖多、果多 TV。\n- 关于页图标换成果多自己的图标。",
+      "versionDate": "2026-12-08T07:42:45Z",
+      "size": 10929187,
       "type": 1,
-      "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.1.8/GuoDuo-1.1.8-unsigned.ipa",
-      "sha256": "1132c3c34a7c3a87f58307222c59caaf66f4a74f8a34cf98e49b5c15a769ac59",
+      "downloadURL": "https://github.com/81199000/GuoDuo/releases/download/v1.2.0/GuoDuo-1.2.0-unsigned.ipa",
+      "sha256": "e63a8858c9543a87e4a068aa559bde9774e0b8aa7b5b6535025e21697d7d8a30",
       "iconURL": "https://raw.githubusercontent.com/Ethereal-09/ios-app-source/main/icons/me.rrmm.hongguo.png"
     },
     {
