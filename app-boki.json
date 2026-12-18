@@ -32,13 +32,13 @@
     {
       "name": "薪日历",
       "bundleIdentifier": "com.paycalendar.local",
-      "version": "1.2.2",
-      "buildVersion": "50",
-      "versionDate": "2026-12-07T13:15:51Z",
-      "size": 7694868,
-      "downloadURL": "https://github.boki.moe/https://github.com/Ethereal-09/ios-app-source/releases/download/ipa/com.paycalendar.local/1.2.2/50/app.ipa",
+      "version": "1.2.3",
+      "buildVersion": "51",
+      "versionDate": "2026-12-18T02:17:06Z",
+      "size": 7700726,
+      "downloadURL": "https://github.boki.moe/https://github.com/Ethereal-09/ios-app-source/releases/download/ipa/com.paycalendar.local/1.2.3/51/app.ipa",
       "type": 1,
-      "versionDescription": "## 界面与稳定性\r\n\r\n- 调整统计页渲染结构，修复部分设备点击「统计」时的闪退。\r\n- 统一出勤、假期、补扣款、提醒和导出等表单的主题卡片。补齐全部记录、选日期和日历弹窗的主题样式。\r\n\r\n## 安装\r\n\r\n构建号 50，支持 iOS 26.0 及以上。附件为未签名设备 IPA，安装前需要签名。\r\n本次执行设备归档与 IPA 校验，未进行双主题模拟器回归或真机复测。",
+      "versionDescription": "## 界面优化\r\n\r\n- 减少首页滑动和背景绘制开销，减少统计与我的页面的重复数据加载。\r\n- 恢复经典绿的绿色图标、浅绿选中样式、绿色快捷记账按钮。\r\n- 调整设置分组，新增请假扣款的直接入口，工地结算移至统计页。\r\n\r\n## 安装\r\n\r\n构建号 51，支持 iOS 26.0 及以上。附件为未签名设备 IPA，安装前需要签名。本次执行设备归档与 IPA 校验，未运行模拟器或实机性能验收。",
       "iconURL": "https://github.boki.moe/https://raw.githubusercontent.com/Ethereal-09/ios-app-source/main/icons/com.paycalendar.local.png"
     }
   ]
